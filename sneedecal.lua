@@ -39,13 +39,3 @@ s.SkyboxRt = "http://www.roblox.com/asset/?id="..skyboxID
 s.SkyboxUp = "http://www.roblox.com/asset/?id="..skyboxID
 game.Lighting.TimeOfDay = 12	
 
-for _, v in pairs(game.Players:GetChildren()) do
-	if v.Character and v.Character:FindFirstChild("Torso") then
-		for _ = 1, 3 do
-			local emit = Instance.new("ParticleEmitter")
-			emit.Parent = v.Character.Torso
-			emit.Texture = "http://www.roblox.com/asset/?id=122844991636313"
-			emit.VelocitySpread = 20
-		end
-	end
-end
