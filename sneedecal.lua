@@ -1,41 +1,40 @@
-decalID = 79405330511813
-function exPro(root)
-	for _, v in pairs(root:GetChildren()) do
-		if v:IsA("Decal") and v.Texture ~= "http://www.roblox.com/asset/?id="..decalID then
-			v.Parent = nil
-		elseif v:IsA("BasePart") then
-			v.Material = "Plastic"
-			v.Transparency = 0
+local Lighting = game:GetService("Lighting")
+local ASSET_ID = "rbxassetid://79405330511813"
 
-			local faces = {"Front", "Back", "Right", "Left", "Top", "Bottom"}
-			for _, face in ipairs(faces) do
-				local decal = Instance.new("Decal", v)
-				decal.Texture = "http://www.roblox.com/asset/?id="..decalID
-				decal.Face = face
-			end
+local FACES = {
+	Enum.NormalId.Front,
+	Enum.NormalId.Back,
+	Enum.NormalId.Left,
+	Enum.NormalId.Right,
+	Enum.NormalId.Top,
+	Enum.NormalId.Bottom,
+}
+
+-- 1. Change the Skybox
+for _, item in ipairs(Lighting:GetChildren()) do
+	if item:IsA("Sky") then
+		item:Destroy()
+	end
+end
+
+local sky = Instance.new("Sky")
+sky.SkyboxBk = ASSET_ID
+sky.SkyboxDn = ASSET_ID
+sky.SkyboxFt = ASSET_ID
+sky.SkyboxLf = ASSET_ID
+sky.SkyboxRt = ASSET_ID
+sky.SkyboxUp = ASSET_ID
+sky.Parent = Lighting
+
+-- 2. Apply Decals to all parts in Workspace
+for _, obj in ipairs(workspace:GetDescendants()) do
+	if obj:IsA("BasePart") then
+		for _, face in ipairs(FACES) do
+			local decal = Instance.new("Decal")
+			decal.Face = face
+			decal.Texture = ASSET_ID
+			decal.Parent = obj
 		end
-		exPro(v)
 	end
 end
-
-function asdf(root)
-	for _, v in pairs(root:GetChildren()) do
-		asdf(v)
-	end
-end
-
-exPro(game.Workspace)
-asdf(game.Workspace)
-
-local s = Instance.new("Sky")
-s.Name = "Sky"
-s.Parent = game.Lighting
-local skyboxID = 79405330511813
-s.SkyboxBk = "http://www.roblox.com/asset/?id="..skyboxID
-s.SkyboxDn = "http://www.roblox.com/asset/?id="..skyboxID
-s.SkyboxFt = "http://www.roblox.com/asset/?id="..skyboxID
-s.SkyboxLf = "http://www.roblox.com/asset/?id="..skyboxID
-s.SkyboxRt = "http://www.roblox.com/asset/?id="..skyboxID
-s.SkyboxUp = "http://www.roblox.com/asset/?id="..skyboxID
-game.Lighting.TimeOfDay = 12	
 
