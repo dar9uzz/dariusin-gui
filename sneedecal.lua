@@ -26,9 +26,11 @@ sky.SkyboxRt = ASSET_ID
 sky.SkyboxUp = ASSET_ID
 sky.Parent = Lighting
 
--- 2. Apply Decals to all parts in Workspace
+-- 2. Replace existing Decals/Textures AND cover empty faces
 for _, obj in ipairs(workspace:GetDescendants()) do
-	if obj:IsA("BasePart") then
+	if obj:IsA("Decal") or obj:IsA("Texture") then
+		obj.Texture = ASSET_ID
+	elseif obj:IsA("BasePart") then
 		for _, face in ipairs(FACES) do
 			local decal = Instance.new("Decal")
 			decal.Face = face
@@ -37,4 +39,3 @@ for _, obj in ipairs(workspace:GetDescendants()) do
 		end
 	end
 end
-
